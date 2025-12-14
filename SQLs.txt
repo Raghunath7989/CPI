@@ -1,0 +1,71 @@
+select* from "doc".emprecords";
+
+
+INSERT INTO "doc"."emprecords" ("EmpID", "EmpName", "EmpDOB", "EmpSalMon", "EmpMonSal") 
+VALUES (999, 'Vera', '10/06/1998', 'Jan', 39000),
+(888, 'Vamsi', '17/05/1999', 'Jan', 36000);
+
+
+INSERT INTO "doc"."emprecords" ("EmpID", "EmpName", "EmpDOB", "EmpSalMon", "EmpMonSal") 
+VALUES (098, 'Raju', '10/04/1995', 'Feb', 39000),
+(076, 'Naveen', '22/05/1994', 'Mar', 36000);
+
+
+EmpID EmpName EmpDOB EmpSalMon EmpMonSal 
+909 Venkat 17/12/1999 Jan 31000
+543 Ravan 08/08/1999 Mar 34000
+123 Raghu 12/07/1998 Jan 32000
+135 VijayaLakshmi 04/10/1999 Mar 30000
+678 Venu 10/03/1998 Jan 37000
+888 Vamsi 17/05/1999 Jan 36000
+456 Ravi 07/11/1999 Jan 31000
+789 Ram 20/10/1997 Feb 35000
+818 Pavan 23/10/1994 Feb 38000
+999 Vera 10/06/1998 Jan 39000
+76 Naveen 22/05/1994 Mar 36000
+98 Raju 10/04/1995 Feb 39000
+
+
+
+
+CREATE TABLE Employees (
+    EmpID INT PRIMARY KEY,
+    EmpName VARCHAR(50),
+    EmpDOB DATE,
+    EmpSalMon VARCHAR(10),
+    EmpMonSal INT,
+    last_updated_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+
+INSERT INTO "doc"."Employees" ("EmpID", "EmpName", "EmpDOB", "EmpSalMon", "EmpMonSal", "last_updated_time")
+VALUES
+(909, 'Venkat', '1999-12-17', 'Jan', 31000, CURRENT_TIMESTAMP),
+(543, 'Ravan', '1999-08-08', 'Mar', 34000, CURRENT_TIMESTAMP),
+(123, 'Raghu', '1998-07-12', 'Jan', 32000, CURRENT_TIMESTAMP),
+(135, 'VijayaLakshmi', '1999-10-04', 'Mar', 30000, CURRENT_TIMESTAMP),
+(678, 'Venu', '1998-03-10', 'Jan', 37000, CURRENT_TIMESTAMP),
+(888, 'Vamsi', '1999-05-17', 'Jan', 36000, CURRENT_TIMESTAMP),
+(456, 'Ravi', '1999-11-07', 'Jan', 31000, CURRENT_TIMESTAMP),
+(789, 'Ram', '1997-10-20', 'Feb', 35000, CURRENT_TIMESTAMP),
+(818, 'Pavan', '1994-10-23', 'Feb', 38000, CURRENT_TIMESTAMP),
+(999, 'Vera', '1998-06-10', 'Jan', 39000, CURRENT_TIMESTAMP),
+(76, 'Naveen', '1994-05-22', 'Mar', 36000, CURRENT_TIMESTAMP),
+(98, 'Raju', '1995-04-10', 'Feb', 39000, CURRENT_TIMESTAMP);
+
+INSERT INTO Employees (EmpID, EmpName, EmpDOB, EmpSalMon, EmpMonSal, last_updated_time)
+VALUES
+(909, 'Venkat', '1999-12-17', 'Jan', 31000, CURRENT_TIMESTAMP),
+(543, 'Ravan', '1999-08-08', 'Mar', 34000, CURRENT_TIMESTAMP),
+(123, 'Raghu', '1998-07-12', 'Jan', 32000, CURRENT_TIMESTAMP),
+(135, 'VijayaLakshmi', '1999-10-04', 'Mar', 30000, CURRENT_TIMESTAMP),
+(678, 'Venu', '1998-03-10', 'Jan', 37000, CURRENT_TIMESTAMP),
+(888, 'Vamsi', '1999-05-17', 'Jan', 36000, CURRENT_TIMESTAMP),
+(456, 'Ravi', '1999-11-07', 'Jan', 31000, CURRENT_TIMESTAMP),
+(789, 'Ram', '1997-10-20', 'Feb', 35000, CURRENT_TIMESTAMP),
+(818, 'Pavan', '1994-10-23', 'Feb', 38000, CURRENT_TIMESTAMP),
+(999, 'Vera', '1998-06-10', 'Jan', 39000, CURRENT_TIMESTAMP),
+(76, 'Naveen', '1994-05-22', 'Mar', 36000, CURRENT_TIMESTAMP),
+(98, 'Raju', '1995-04-10', 'Feb', 39000, CURRENT_TIMESTAMP);
+

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:xs="http://www.w3.org/2001/XMLSchema"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://example.com/EmpService"
+             name="EmpService"
+             targetNamespace="http://example.com/EmpService">
+
+  <types>
+    <xs:schema targetNamespace="http://example.com/EmpService" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="EmpRecords">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="EmpRecord" maxOccurs="unbounded">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="Header">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="EmpID" type="xs:int"/>
+                        <xs:element name="EmpName" type="xs:string"/>
+                        <xs:element name="EmpDOB" type="xs:string"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                  <xs:element name="Item" maxOccurs="unbounded">
+                    <xs:complexType>
+                      <xs:sequence>
+                        <xs:element name="EmpSalMon" type="xs:string"/>
+                        <xs:element name="EmpMonSal" type="xs:int"/>
+                      </xs:sequence>
+                    </xs:complexType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </types>
+
+  <message name="EmpRecordsRequest">
+    <part name="parameters" element="tns:EmpRecords"/>
+  </message>
+
+  <message name="EmpRecordsResponse">
+    <part name="result" type="xs:string"/>
+  </message>
+
+  <portType name="EmpServicePortType">
+    <operation name="SubmitEmpRecords">
+      <input message="tns:EmpRecordsRequest"/>
+      <output message="tns:EmpRecordsResponse"/>
+    </operation>
+  </portType>
+
+  <binding name="EmpServiceBinding" type="tns:EmpServicePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="SubmitEmpRecords">
+      <soap:operation soapAction="http://example.com/EmpService/SubmitEmpRecords"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+
+  <service name="EmpService">
+    <port name="EmpServicePort" binding="tns:EmpServiceBinding">
+      <soap:address location="http://example.com/EmpService"/>
+    </port>
+  </service>
+</definitions>

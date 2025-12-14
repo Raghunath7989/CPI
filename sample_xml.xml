@@ -1,0 +1,200 @@
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<EmpRecords>
+	<EmpRecord>
+		<Header>
+			<EmpName>Raghu</EmpName>
+			<EmpDOB>12/07/1998</EmpDOB>
+		</Header>
+		<Header>
+			<EmpName>Raghu</EmpName>
+			<EmpDOB>12/07/1998</EmpDOB>
+		</Header>
+		<Item>
+			<EmpSalMon>Jan</EmpSalMon>
+			<EmpMonSal>32000</EmpMonSal>
+		</Item>
+	</EmpRecord>
+	<EmpRecord>
+		<Item>
+			<EmpSalMon>Feb</EmpSalMon>
+			<EmpMonSal>33000</EmpMonSal>
+		</Item>
+	</EmpRecord>
+	<EmpRecord>
+		<Item>
+			<EmpSalMon>Mar</EmpSalMon>
+			<EmpMonSal>34000</EmpMonSal>
+		</Item>
+	</EmpRecord>
+	<EmpRecord>
+		<Item>
+			<EmpSalMon>Jan</EmpSalMon>
+			<EmpMonSal>31000</EmpMonSal>
+		</Item>
+	</EmpRecord>
+	<EmpRecord>
+		<Item>
+			<EmpSalMon>Feb</EmpSalMon>
+			<EmpMonSal>35000</EmpMonSal>
+		</Item>
+	</EmpRecord>
+	<EmpRecord>
+		<Item>
+			<EmpSalMon>Mar</EmpSalMon>
+			<EmpMonSal>30000</EmpMonSal>
+		</Item>
+	</EmpRecord>
+</EmpRecords>
+
+
+ <OrderDetails>
+<OrderNumber>12345</OrderNumber>
+<OrderStatus>Shipped</OrderStatus>
+<CustomerEmail>raghunathjyesta@gmail.com</CustomerEmail>
+<CustomerName>Raghu Jyesta</CustomerName>
+<EmailNotificationFlag>true</EmailNotificationFlag>
+<OrderTrackingNumber>TN12345678900</OrderTrackingNumber>
+<InvalidField>TN12345678900</InvalidField>
+</OrderDetails>
+
+
+<CostDetails>
+    <CostDetails>
+        <externalCode>1982</externalCode>
+        <cust_costcenter>3748</cust_costcenter>
+        <course_cost>960</course_cost>
+    </CostDetails>
+    <CostDetails>
+        <externalCode>1984</externalCode>
+        <cust_costcenter>3748</cust_costcenter>
+        <course_cost>850</course_cost>
+    </CostDetails>
+    <CostDetails>
+        <externalCode>1986</externalCode>
+        <cust_costcenter>3746</cust_costcenter>
+        <course_cost>740</course_cost>
+    </CostDetails>
+    <CostDetails>
+        <externalCode>1988</externalCode>
+        <cust_costcenter>3746</cust_costcenter>
+        <course_cost>630</course_cost>
+    </CostDetails>
+</CostDetails>
+
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<output>
+	<Center>3748</Center>
+	<Total_Cost>1810</Total_Cost>
+	<employees>
+		<employee>
+			<userId>1982</userId>
+			<cost>960</cost>
+			<costcenter>3748</costcenter>
+		</employee>
+		<employee>
+			<userId>1984</userId>
+			<cost>850</cost>
+			<costcenter>3748</costcenter>
+		</employee>
+	</employees>
+	<Center>3746</Center>
+	<Total_Cost>1370</Total_Cost>
+	<employees>
+		<employee>
+			<userId>1986</userId>
+			<cost>740</cost>
+			<costcenter>3746</costcenter>
+		</employee>
+		<employee>
+			<userId>1988</userId>
+			<cost>630</cost>
+			<costcenter>3746</costcenter>
+		</employee>
+	</employees>
+</output>
+
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<EmpRecords>
+	<EmpRecord>
+		<EmpID>123</EmpID>
+		<EmpName>Raghu</EmpName>
+		<EmpDOB>12/07/1998</EmpDOB>
+		<EmpSalMon>Jan</EmpSalMon>
+		<EmpMonSal>32000</EmpMonSal>
+	</EmpRecord>
+	<EmpRecord>
+		<EmpID>123</EmpID>
+		<EmpName>Raghu</EmpName>
+		<EmpDOB>12/07/1998</EmpDOB>
+		<EmpSalMon>Feb</EmpSalMon>
+		<EmpMonSal>33000</EmpMonSal>
+	</EmpRecord>
+	<EmpRecord>
+		<EmpID>123</EmpID>
+		<EmpName>Raghu</EmpName>
+		<EmpDOB>12/07/1998</EmpDOB>
+		<EmpSalMon>Mar</EmpSalMon>
+		<EmpMonSal>34000</EmpMonSal>
+	</EmpRecord>
+	<EmpRecord>
+		<EmpID>456</EmpID>
+		<EmpName>Ravi</EmpName>
+		<EmpDOB>07/11/1999</EmpDOB>
+		<EmpSalMon>Jan</EmpSalMon>
+		<EmpMonSal>31000</EmpMonSal>
+	</EmpRecord>
+	<EmpRecord>
+		<EmpID>456</EmpID>
+		<EmpName>Ravi</EmpName>
+		<EmpDOB>07/11/1999</EmpDOB>
+		<EmpSalMon>Feb</EmpSalMon>
+		<EmpMonSal>35000</EmpMonSal>
+	</EmpRecord>
+	<EmpRecord>
+		<EmpID>789</EmpID>
+		<EmpName>Ravi</EmpName>
+		<EmpDOB>07/05/1999</EmpDOB>
+		<EmpSalMon>Mar</EmpSalMon>
+		<EmpMonSal>30000</EmpMonSal>
+	</EmpRecord>
+</EmpRecords>
+
+
+
+
+
+
+
+
+
+
+<EmpRecords>
+<EmpRecord>
+<EmpID>123</EmpID>
+<EmpName>Raghu</EmpName>
+<EmpDOB>12/07/1998</EmpDOB>
+<EmpSalMon>Jan</EmpSalMon>
+<EmpMonSal>32000</EmpMonSal>
+</EmpRecord>
+<EmpRecord>
+<EmpID>123</EmpID>
+<EmpName>Raghu</EmpName>
+<EmpDOB>12/07/1998</EmpDOB>
+<EmpSalMon>Feb</EmpSalMon>
+<EmpMonSal>33000</EmpMonSal>
+</EmpRecord>
+<EmpRecord>
+<EmpID>123</EmpID>
+<EmpName>Raghu</EmpName>
+<EmpDOB>12/07/1998</EmpDOB>
+<EmpSalMon>Mar</EmpSalMon>
+<EmpMonSal>34000</EmpMonSal>
+</EmpRecord>
+</EmpRecords>

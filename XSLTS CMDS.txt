@@ -1,0 +1,101 @@
+MW
+
+scp *.xsl rj1340@tlph11716.dadc.sbc.com:/tmp
+
+scp *.xsl rj1340@zlpy33623.vci.att.com:/tmp
+
+scp *.xsl rj1340@zlpy34997.vci.att.com:/tmp
+
+SE
+
+scp *.xsl rj1340@alpd937.aldc.att.com:/tmp
+
+scp *.xsl rj1340@alpd931.aldc.att.com:/tmp
+
+scp *.xsl rj1340@alpi238.aldc.att.com:/tmp
+
+SW
+
+scp *.xsl rj1340@clpd661.sldc.sbc.com:/tmp
+
+scp *.xsl rj1340@clpi292.sldc.sbc.com:/tmp
+
+scp *.xsl rj1340@clpi293.sldc.sbc.com:/tmp
+
+WE
+
+scp *.xsl rj1340@alpd938.aldc.att.com:/tmp
+
+scp *.xsl rj1340@alpd932.aldc.att.com:/tmp
+
+scp *.xsl rj1340@alpi239.aldc.att.com:/tmp
+
+ENT
+
+scp *.xsl rj1340@zlp14883.vci.att.com:/tmp
+
+scp *.xsl rj1340@zlp14884.vci.att.com:/tmp
+
+scp *.xsl rj1340@zlpy34064.vci.att.com:/tmp
+
+scp *.xsl rj1340@zlpy39781.vci.att.com:/tmp
+
+Cross region
+
+scp *.xsl rj1340@alpd690.aldc.att.com:/tmp
+
+
+chmod 775 *.xsl
+
+MW
+
+cp -p /tmp/*.xsl /opt/app/p5edg1c7/edge/dat/xslt
+
+cp -p /tmp/*.xsl /opt/app/workload/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/workload/edge/config/xslts
+
+SE
+
+cp -p /tmp/*.xsl /opt/app/p2edg2c8/edge/dat/xslt
+
+cp -p /tmp/*.xsl /opt/app/p2edg1m5/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/p5edg1m1/edge/config/xslts
+
+SW
+
+cp -p /tmp/*.xsl /opt/app/p5edg1c1/edge/dat/xslt
+
+cp -p /tmp/*.xsl /opt/app/p2edg1m1/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/p2edg1m2/edge/config/xslts
+
+WE
+
+cp -p /tmp/*.xsl /opt/app/p2edg2c9/edge/dat/xslt
+
+cp -p /tmp/*.xsl /opt/app/p2edg1m6/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/$viter/edge/config/xslts
+
+ENT
+
+cp -p /tmp/*.xsl /opt/app/jboss/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/jboss/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/jboss/edge/config/xslts
+
+cp -p /tmp/*.xsl /opt/app/jboss/edge/config/xslts
+
+Cross region
+
+
+cp -p /tmp/*.xsl /opt/app/p2edg1c3/edge/dat/xslt
+
+
+
+load_xslts
+
+

@@ -1,0 +1,123 @@
+<xsl:stylesheet version="2.0"
+        xmlns:xsl="http://www.w3.org/1999/XSL/Transform" xmlns:wor="http://edge.att.com/workorderservices">
+        <xsl:variable name="trans" select="/xml/updateFlag" />
+        <xsl:param name="edgeActualStart" />
+        <xsl:param name="forceActualStart" />
+        <xsl:template match='/'>
+                <soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+                        <soapenv:Header>
+                                <ch:WSHeader xmlns:ch="http://cio.att.com/commonheader/v3">
+                                        <ch:WSContext>
+                                                <ch:FromAppId>
+                                                        <xsl:value-of select="'ForceTechSync'" />
+                                                </ch:FromAppId>
+                                        </ch:WSContext>
+                                        <ch:WSEnterpriseLogging xmlns:ch="http://cio.att.com/commonheader/v3">
+                                                <ch:ApplicationID>
+                                                        <xsl:value-of select="'ForceTechSync'" />
+                                                </ch:ApplicationID>
+                                                <ch:LoggingKey>
+                                                        <xsl:value-of select="'xbftech_t'" />
+                                                </ch:LoggingKey>
+                                        </ch:WSEnterpriseLogging>
+                                </ch:WSHeader>
+                        </soapenv:Header>
+                        <soapenv:Body>
+                                <wor:updateWorkOrderRequest>
+                                        <wor:sourceUserId>
+                                                <xsl:value-of select="'force'" />
+                                        </wor:sourceUserId>
+                                        <wor:function>
+                                                <xsl:value-of select="'UPDATE_WO'" />
+                                        </wor:function>
+                                        <wor:WorkOrderDetail>
+                                                <wor:workOrderId>
+                                                        <xsl:value-of select="/xml/work_order_id" />
+                                                </wor:workOrderId>
+                                                <wor:appointmentTaskNumber>
+                                                        <xsl:value-of select="'1'" />
+                                                </wor:appointmentTaskNumber>
+                                                <xsl:if test="string-length(/xml/new/scheduledate) !=0">
+                                                <wor:scheduleDate>
+                                                        <xsl:value-of select="substring(/xml/new/scheduledate,1,10)"/>
+                                                </wor:scheduleDate>
+                                                </xsl:if>
+                                                <xsl:if test="$trans='D' or string-length(/xml/new/wlid) = 0 or string-length(/xml/new/estimatedtravel) != 0">
+                                                        <wor:travelTime>
+                                                                <xsl:if test="$trans='D' or string-length(/xml/new/wlid) = 0">
+                                                                        <xsl:value-of select="'0'"/>
+                                                                </xsl:if>
+                                                                <xsl:if test="$trans!='D' and string-length(/xml/new/wlid) != 0 and string-length(/xml/new/estimatedtravel) != 0">
+                                                                        <xsl:value-of select="/xml/new/estimatedtravel"/>
+                                                                </xsl:if>
+                                                        </wor:travelTime>
+                                                </xsl:if>
+                                                <wor:activityId>
+                                                        <xsl:if test="$trans != 'D'">
+                                                                <xsl:if test="string-length(/xml/new/wlid) = 0">
+                                                                        <xsl:value-of select="'0'" />
+                                                                </xsl:if>
+                                                                <xsl:if test="string-length(/xml/new/wlid) != 0">
+                                                                        <xsl:value-of select="/xml/new/wlid" />
+                                                                </xsl:if>
+                                                        </xsl:if>
+                                                        <xsl:if test="$trans = 'D'">
+                                                                <xsl:value-of select="'0'" />
+                                                        </xsl:if>
+                                                </wor:activityId>
+                                                <xsl:choose>
+                                                  <xsl:when test="$trans != 'D' and string-length($forceActualStart)!=0 and string-length($edgeActualStart)!=0">
+                                                        <xsl:if test="string($forceActualStart) != string($edgeActualStart)">
+                                                         <wor:Actuals>
+                                                           <wor:startDateTime>
+                                                                  <xsl:value-of select="concat(substring($forceActualStart,1,10),'T',translate(substring($forceActualStart,12,8),'.',':'))" />
+                                                           </wor:startDateTime>
+                                                          </wor:Actuals>
+                                                        </xsl:if>
+                                                 </xsl:when>
+                                          </xsl:choose>
+                                        </wor:WorkOrderDetail>
+                                </wor:updateWorkOrderRequest>
+                        </soapenv:Body>
+                </soapenv:Envelope>
+        </xsl:template>
+
+		
+		
+		
+		
+		<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet xmlns:xsl="http://www.w3.org/1999/XSL/Transform" version="1.0">
+    <!-- Root template -->
+    <xsl:template match="/">
+        <OutputMessage>
+            <Header>
+                <TransactionID>
+                    <xsl:value-of select="/InputMessage/Header/ID" />
+                </TransactionID>
+                <Timestamp>
+                    <xsl:value-of select="/InputMessage/Header/Date" />
+                </Timestamp>
+            </Header>
+            <Body>
+                <Customer>
+                    <Name>
+                        <xsl:value-of select="/InputMessage/Body/Customer/FullName" />
+                    </Name>
+                    <Email>
+                        <xsl:value-of select="/InputMessage/Body/Customer/EmailAddress" />
+                    </Email>
+                </Customer>
+                <Order>
+                    <OrderID>
+                        <xsl:value-of select="/InputMessage/Body/Order/OrderNumber" />
+                    </OrderID>
+                    <Amount>
+                        <xsl:value-of select="/InputMessage/Body/Order/TotalAmount" />
+                    </Amount>
+                </Order>
+            </Body>
+        </OutputMessage>
+    </xsl:template>
+</xsl:stylesheet>
